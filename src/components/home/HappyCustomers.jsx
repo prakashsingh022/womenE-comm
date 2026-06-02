@@ -81,7 +81,13 @@ export default function HappyCustomers() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="text-slate-900 font-bold text-sm tracking-tight">{rev.name}</p>
+                        <CheckCircle2 size={12} className="text-blue-500" />
+                      </div>
+                      <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Verified Buyer</p>
+                    </div>
                   </div>
                 </div>
               </div>

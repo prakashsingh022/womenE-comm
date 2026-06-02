@@ -98,7 +98,7 @@ const CategoryManagement = () => {
           <h1 className="text-2xl font-bold text-surface-900 tracking-tight">Shop by Category</h1>
           <p className="text-surface-500 text-sm mt-1">Manage categories and their corresponding products.</p>
         </div>
-        <button 
+        <button
           onClick={() => { resetForm(); setShowModal(true); }}
           className="btn-primary flex items-center gap-2"
         >
@@ -121,19 +121,19 @@ const CategoryManagement = () => {
           categories.map((category) => (
             <div key={category._id} className="card-premium group overflow-hidden flex flex-col">
               <div className="aspect-video relative overflow-hidden bg-surface-100">
-                <img 
-                  src={category.image} 
-                  alt={category.name} 
+                <img
+                  src={category.image}
+                  alt={category.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-surface-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                  <button 
+                  <button
                     onClick={() => handleEdit(category)}
                     className="p-2.5 bg-white text-surface-900 rounded-xl hover:bg-primary-600 hover:text-white transition-all shadow-lg"
                   >
                     <Edit size={18} />
                   </button>
-                  <button 
+                  <button
                     onClick={() => handleDelete(category._id)}
                     className="p-2.5 bg-white text-red-600 rounded-xl hover:bg-red-600 hover:text-white transition-all shadow-lg"
                   >
@@ -152,14 +152,14 @@ const CategoryManagement = () => {
                   <p className="text-surface-500 text-xs line-clamp-2">{category.description}</p>
                 )}
                 <div className="mt-4 pt-4 border-t border-surface-100 flex gap-2">
-                  <button 
+                  <button
                     onClick={() => navigate(`/admin/products?category=${encodeURIComponent(category.name)}`)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-surface-50 hover:bg-primary-50 text-surface-600 hover:text-primary-700 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors"
                   >
                     <List size={14} />
                     View All
                   </button>
-                  <button 
+                  <button
                     onClick={() => navigate(`/admin/products/add?category=${encodeURIComponent(category.name)}`)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors"
                   >
@@ -186,9 +186,9 @@ const CategoryManagement = () => {
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
               <div>
                 <label className="text-xs font-bold text-surface-400 uppercase tracking-widest mb-2 block pl-1">Category Name</label>
-                <input 
-                  type="text" 
-                  required 
+                <input
+                  type="text"
+                  required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-3 bg-surface-50 border border-surface-200 rounded-xl text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 transition-all"
@@ -197,7 +197,7 @@ const CategoryManagement = () => {
               </div>
               <div>
                 <label className="text-xs font-bold text-surface-400 uppercase tracking-widest mb-2 block pl-1">Description (Optional)</label>
-                <textarea 
+                <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   rows={3}
@@ -207,7 +207,7 @@ const CategoryManagement = () => {
               </div>
               <div>
                 <label className="text-xs font-bold text-surface-400 uppercase tracking-widest mb-2 block pl-1">Display Image</label>
-                <div 
+                <div
                   onClick={() => setShowMediaPicker(true)}
                   className="relative aspect-video rounded-xl border-2 border-dashed border-surface-200 overflow-hidden group cursor-pointer hover:border-primary-400 hover:bg-primary-50/10 transition-all flex flex-col items-center justify-center gap-2"
                 >
@@ -229,14 +229,14 @@ const CategoryManagement = () => {
                 </div>
               </div>
               <div className="pt-4 flex gap-3">
-                <button 
+                <button
                   type="button"
                   onClick={() => setShowModal(false)}
                   className="flex-1 px-4 py-3 border border-surface-200 text-surface-600 rounded-xl font-bold text-sm hover:bg-surface-50 transition-all"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
                   className="flex-[2] btn-primary py-3"
                 >
@@ -249,11 +249,11 @@ const CategoryManagement = () => {
       )}
 
       {showMediaPicker && (
-        <MediaPicker 
-          onClose={() => setShowMediaPicker(false)} 
-          selectedItems={formData.image ? [{ url: formData.image }] : []} 
+        <MediaPicker
+          onClose={() => setShowMediaPicker(false)}
+          selectedItems={formData.image ? [{ url: formData.image }] : []}
           onSelect={handleMediaSelect}
-          singleSelect={true}
+          allowMultiple={false}
         />
       )}
     </div>

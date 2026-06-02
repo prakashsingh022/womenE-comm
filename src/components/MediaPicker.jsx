@@ -158,6 +158,7 @@ const MediaPicker = ({ onSelect, selectedItems = [], onClose, allowMultiple = tr
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
               {filteredMedia.map((item) => {
                 const isSelected = tempSelection.some(m => m._id === item._id);
+                const secureUrl = item.url ? item.url.replace(/^http:/, 'https:') : '';
                 return (
                   <div 
                     key={item._id} 
@@ -166,7 +167,7 @@ const MediaPicker = ({ onSelect, selectedItems = [], onClose, allowMultiple = tr
                       isSelected ? 'border-primary-600 scale-95 shadow-lg' : 'border-transparent hover:border-surface-300'
                     }`}
                   >
-                    {item.type === 'image' && <img src={item.url} alt={item.name} className="w-full h-full object-cover" />}
+                    {item.type === 'image' && <img src={secureUrl} alt={item.name} className="w-full h-full object-cover" />}
                     {item.type === 'video' && (
                       <div className="w-full h-full bg-surface-900 flex items-center justify-center">
                         <Film size={24} className="text-white/50" />

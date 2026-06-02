@@ -49,7 +49,12 @@ export default function Collection() {
                 </div>
               </div>
 
-
+              <div className="text-center space-y-1 relative z-10">
+                <h3 className="text-slate-950 font-black text-lg uppercase tracking-tight group-hover:text-primary-gold transition-colors">
+                  {item.name}
+                </h3>
+                <p className="text-slate-400 text-[10px] font-bold uppercase tracking-widest">{item.count}</p>
+              </div>
             </div>
           ))}
         </div>

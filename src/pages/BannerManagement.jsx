@@ -107,7 +107,7 @@ const BannerManagement = () => {
           <h1 className="text-2xl font-bold text-surface-900 tracking-tight">Homepage Banners</h1>
           <p className="text-surface-500 text-sm mt-1">Configure the main promotional sliders on the home page.</p>
         </div>
-        <button 
+        <button
           onClick={() => { resetForm(); setShowModal(true); }}
           className="btn-primary flex items-center gap-2"
         >
@@ -130,9 +130,9 @@ const BannerManagement = () => {
           banners.map((banner) => (
             <div key={banner._id} className="card-premium group overflow-hidden flex flex-col md:flex-row gap-6 p-4">
               <div className="w-full md:w-80 h-48 md:h-auto rounded-xl overflow-hidden bg-surface-100 flex-shrink-0 relative border border-surface-100 shadow-sm">
-                <img 
-                  src={banner.image} 
-                  alt={banner.title} 
+                <img
+                  src={banner.image}
+                  alt={banner.title}
                   className="w-full h-full object-cover"
                 />
                 {!banner.isActive && (
@@ -152,34 +152,33 @@ const BannerManagement = () => {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                       <button 
+                      <button
                         onClick={() => toggleStatus(banner)}
-                        className={`p-2 rounded-xl transition-all shadow-sm border ${
-                          banner.isActive 
-                           ? 'bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-100' 
-                           : 'bg-surface-50 text-surface-400 border-surface-200 hover:bg-surface-100'
-                        }`}
+                        className={`p-2 rounded-xl transition-all shadow-sm border ${banner.isActive
+                            ? 'bg-emerald-50 text-emerald-600 border-emerald-100 hover:bg-emerald-100'
+                            : 'bg-surface-50 text-surface-400 border-surface-200 hover:bg-surface-100'
+                          }`}
                         title={banner.isActive ? "Deactivate" : "Activate"}
-                       >
-                         {banner.isActive ? <Eye size={18} /> : <EyeOff size={18} />}
-                       </button>
+                      >
+                        {banner.isActive ? <Eye size={18} /> : <EyeOff size={18} />}
+                      </button>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="h-2 flex-1 bg-surface-50 rounded-full overflow-hidden">
-                       <div className={`h-full rounded-full ${banner.isActive ? 'bg-emerald-500' : 'bg-surface-200'}`} style={{ width: '100%' }}></div>
+                      <div className={`h-full rounded-full ${banner.isActive ? 'bg-emerald-500' : 'bg-surface-200'}`} style={{ width: '100%' }}></div>
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center justify-end gap-3 mt-4 md:mt-0">
-                  <button 
+                  <button
                     onClick={() => handleEdit(banner)}
                     className="flex-1 md:flex-none px-4 py-2 bg-white text-surface-900 border border-surface-200 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-primary-600 hover:text-white hover:border-primary-600 transition-all shadow-sm"
                   >
                     Edit Details
                   </button>
-                  <button 
+                  <button
                     onClick={() => handleDelete(banner._id)}
                     className="flex-1 md:flex-none px-4 py-2 bg-red-50 text-red-600 border border-red-100 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-red-600 hover:text-white transition-all shadow-sm"
                   >
@@ -205,8 +204,8 @@ const BannerManagement = () => {
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
               <div>
                 <label className="text-xs font-bold text-surface-400 uppercase tracking-widest mb-2 block pl-1">Banner Title (Optional)</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   className="w-full px-4 py-3 bg-surface-50 border border-surface-200 rounded-xl text-sm focus:border-primary-500 transition-all font-medium"
@@ -217,8 +216,8 @@ const BannerManagement = () => {
                 <label className="text-xs font-bold text-surface-400 uppercase tracking-widest mb-2 block pl-1">Target Link</label>
                 <div className="relative">
                   <LinkIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-surface-400" />
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={formData.link}
                     onChange={(e) => setFormData({ ...formData, link: e.target.value })}
                     className="w-full pl-10 pr-4 py-3 bg-surface-50 border border-surface-200 rounded-xl text-sm focus:border-primary-500 transition-all"
@@ -227,18 +226,18 @@ const BannerManagement = () => {
                 </div>
               </div>
               <div className="flex items-center gap-3 p-4 bg-surface-50 rounded-xl border border-surface-100">
-                  <input 
-                    type="checkbox" 
-                    id="isActive"
-                    checked={formData.isActive}
-                    onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                    className="w-4 h-4 text-primary-600 rounded cursor-pointer"
-                  />
-                  <label htmlFor="isActive" className="text-sm font-bold text-surface-700 cursor-pointer select-none">Show Banner on Home Page</label>
+                <input
+                  type="checkbox"
+                  id="isActive"
+                  checked={formData.isActive}
+                  onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
+                  className="w-4 h-4 text-primary-600 rounded cursor-pointer"
+                />
+                <label htmlFor="isActive" className="text-sm font-bold text-surface-700 cursor-pointer select-none">Show Banner on Home Page</label>
               </div>
               <div>
                 <label className="text-xs font-bold text-surface-400 uppercase tracking-widest mb-2 block pl-1">Banner Image</label>
-                <div 
+                <div
                   onClick={() => setShowMediaPicker(true)}
                   className="relative aspect-[21/9] rounded-xl border-2 border-dashed border-surface-200 overflow-hidden group cursor-pointer hover:border-primary-400 hover:bg-primary-50/10 transition-all flex flex-col items-center justify-center gap-2"
                 >
@@ -260,14 +259,14 @@ const BannerManagement = () => {
                 </div>
               </div>
               <div className="pt-4 flex gap-3">
-                <button 
+                <button
                   type="button"
                   onClick={() => setShowModal(false)}
                   className="flex-1 px-4 py-3 border border-surface-200 text-surface-600 rounded-xl font-bold text-sm hover:bg-surface-50 transition-all"
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   type="submit"
                   className="flex-[2] btn-primary py-3"
                 >
@@ -280,11 +279,11 @@ const BannerManagement = () => {
       )}
 
       {showMediaPicker && (
-        <MediaPicker 
-          onClose={() => setShowMediaPicker(false)} 
-          selectedItems={formData.image ? [{ url: formData.image }] : []} 
+        <MediaPicker
+          onClose={() => setShowMediaPicker(false)}
+          selectedItems={formData.image ? [{ url: formData.image }] : []}
           onSelect={handleMediaSelect}
-          singleSelect={true}
+          allowMultiple={false}
         />
       )}
     </div>
