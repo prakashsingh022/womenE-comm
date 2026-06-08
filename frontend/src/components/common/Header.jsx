@@ -1,6 +1,6 @@
 import { Menu, Search, User, ShoppingCart, X } from "lucide-react";
 import { useState, useEffect } from "react";
-import logo from "/Images/LOGO.PNG";
+import logo from "/Images/logonew.png";
 import { Link } from "react-router-dom";
 import CartDrawer from "../cart/CartDrawer";
 
@@ -37,11 +37,11 @@ export default function Header() {
 
   // Merge base categories with backend categories, avoiding duplicates (case-insensitive normalization)
   const dynamicCategoryNames = categories.map(c => c.name);
-  
+
   // Normalize to avoid duplicates like "Kurta sets" vs "Kurta Sets"
   const normalize = (name) => name.toLowerCase().trim();
   const seen = new Set(baseCategories.map(normalize));
-  
+
   const uniqueDynamicCategories = dynamicCategoryNames.filter(name => {
     const norm = normalize(name);
     if (seen.has(norm)) return false;
