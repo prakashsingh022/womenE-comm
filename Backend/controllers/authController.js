@@ -13,8 +13,8 @@ const loginAdmin = async (req, res) => {
     const admin = await Admin.findOne({ email });
 
     if (!admin) {
-        console.log(`Login failed: Admin not found for email ${email}`);
-        return res.status(401).json({ message: 'Invalid email or password' });
+      console.log(`Login failed: Admin not found for email ${email}`);
+      return res.status(401).json({ message: 'Invalid email or password' });
     }
 
     const isMatch = await admin.matchPassword(password);
