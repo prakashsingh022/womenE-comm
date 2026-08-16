@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { api, getProducts, addProduct, updateProduct, deleteProduct, getSections } from '../services/api';
+import { api, updateProduct, deleteProduct, getSections } from '../services/api';
 import {
   Edit,
   Trash2,
@@ -107,7 +107,7 @@ const SuitSetEditionManagement = () => {
     "#6c757d": "Charcoal",
     "#1c2541": "Midnight Blue",
     "#3a506b": "Steel",
-    "#00ffff": "Aqua"
+    "#00e5ff": "Aqua"
   };
 
   const hexToRgb = (hex) => {
@@ -198,7 +198,7 @@ const SuitSetEditionManagement = () => {
       } else {
         toast.error('The Suit Set Edition section not found. Please create it first.');
       }
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch data');
     } finally {
       setLoading(false);
@@ -237,7 +237,7 @@ const SuitSetEditionManagement = () => {
         });
         toast.success(`${data.length} photo(s) uploaded successfully`);
       }
-    } catch (error) {
+    } catch {
       toast.error('Upload failed');
     } finally {
       setUploading(false);
@@ -339,7 +339,7 @@ const SuitSetEditionManagement = () => {
         await deleteProduct(id);
         toast.success('Product removed');
         fetchData();
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete product');
       }
     }

@@ -38,6 +38,7 @@ import { useAuth } from '../context/AuthContext';
 
 const socket = io(import.meta.env.VITE_API_BASE_URL); // Use env var
 
+// eslint-disable-next-line no-unused-vars
 const StatCard = ({ title, value, change, trend, icon: Icon, color, loading }) => (
   <div className="card-premium p-6">
     <div className="flex items-center justify-between mb-4">
@@ -67,7 +68,7 @@ const StatCard = ({ title, value, change, trend, icon: Icon, color, loading }) =
 );
 
 const AdminDashboard = () => {
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
   const [stats, setStats] = useState(null);
   const [revenueData, setRevenueData] = useState([]);
   const [recentOrders, setRecentOrders] = useState([]);
@@ -102,7 +103,7 @@ const AdminDashboard = () => {
     if (user?.role === 'superadmin' || user?.status === 'active') {
       fetchData();
 
-      socket.on('new_activity', (data) => {
+      socket.on('new_activity', () => {
         fetchData();
       });
 
@@ -112,6 +113,7 @@ const AdminDashboard = () => {
         socket.off('new_activity');
       };
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [daysFilter, user]);
 
   if (user?.status === 'inactive') {
@@ -130,8 +132,6 @@ const AdminDashboard = () => {
       </div>
     );
   }
-
-  const { hasPermission } = useAuth();
 
   const kpiCards = [
     { title: 'Total Revenue', value: stats ? `₹${stats.revenue.value.toLocaleString('en-IN')}` : '0', change: stats?.revenue.growth, trend: stats?.revenue.trend, icon: TrendingUp, color: 'bg-emerald-500', permission: 'view_analytics' },

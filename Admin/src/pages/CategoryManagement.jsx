@@ -27,7 +27,7 @@ const CategoryManagement = () => {
       setLoading(true);
       const data = await getCategories();
       setCategories(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch categories');
     } finally {
       setLoading(false);
@@ -78,7 +78,7 @@ const CategoryManagement = () => {
         await deleteCategory(id);
         toast.success('Category removed');
         fetchCategories();
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete category');
       }
     }

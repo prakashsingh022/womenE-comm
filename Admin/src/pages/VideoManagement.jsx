@@ -44,7 +44,7 @@ const VideoManagement = () => {
       setVideos(vData);
       const pData = await getProducts();
       setProducts(pData);
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch data');
     } finally {
       setLoading(false);
@@ -108,7 +108,7 @@ const VideoManagement = () => {
         await deleteVideo(id);
         toast.success('Video removed');
         fetchData();
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete video');
       }
     }

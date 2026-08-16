@@ -26,7 +26,7 @@ const MediaPicker = ({ onSelect, selectedItems = [], onClose, allowMultiple = tr
       setLoading(true);
       const { data } = await api.get('/media');
       setMedia(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to load media');
     } finally {
       setLoading(false);

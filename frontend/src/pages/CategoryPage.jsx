@@ -24,19 +24,20 @@ const CategoryPage = () => {
         }
 
         let url = `${import.meta.env.VITE_API_BASE_URL}/api/products`;
+        let computedName = 'All Products';
         if (targetCategory) {
           url += `?category=${encodeURIComponent(targetCategory.name)}`;
-          setCategoryName(targetCategory.name);
+          computedName = targetCategory.name;
         } else if (categoryId === 'all-products') {
-          setCategoryName('All Products');
+          computedName = 'All Products';
         } else {
-          const fallbackName = categoryId
+          computedName = categoryId
             .split('-')
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
-          setCategoryName(fallbackName);
-          url += `?category=${encodeURIComponent(fallbackName)}`;
+          url += `?category=${encodeURIComponent(computedName)}`;
         }
+        setCategoryName(computedName);
 
         const res = await fetch(url);
         const data = await res.json();
@@ -49,7 +50,7 @@ const CategoryPage = () => {
           _id: `placeholder-${i}`,
           name: `Exquisite Item ${realProducts.length + i + 1}`,
           price: 0,
-          category: targetCategory ? targetCategory.name : categoryName,
+          category: computedName,
           image: '', 
           media: [],
           description: 'New arrival coming soon. Stay tuned for our latest collection.',

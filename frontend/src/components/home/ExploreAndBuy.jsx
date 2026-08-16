@@ -172,10 +172,10 @@ export default function ExploreAndBuy() {
           ) : (
             <Slider {...settings}>
               {items.map((item, index) => (
-                <VideoCard 
-                  key={item._id || index} 
-                  item={item} 
-                  onClick={(prod) => handleItemClick(prod, item.videoUrl)} 
+                <VideoCard
+                  key={item._id || index}
+                  item={item}
+                  onClick={(prod) => handleItemClick(prod, item.videoUrl)}
                 />
               ))}
             </Slider>

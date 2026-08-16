@@ -31,7 +31,7 @@ const UserList = () => {
         await api.delete(`/users/${id}`);
         toast.success('User removed successfully');
         fetchUsers();
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete user');
       }
     }

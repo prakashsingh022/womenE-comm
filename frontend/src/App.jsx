@@ -2,6 +2,7 @@ import './App.css'
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastProvider } from './components/ui';
 
 // Components
 import Header from './components/common/Header';
@@ -17,22 +18,24 @@ import ProductPage from './pages/ProductPage';
 
 function App() {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path='/register' element={<Register />} />
-            <Route path="/category/:categoryId" element={<CategoryPage />} />
-            <Route path="/shop/:categoryId" element={<ShopInteractivePage />} />
-            <Route path="/product/:id" element={<ProductPage />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <ToastProvider>
+      <BrowserRouter>
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-grow">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path='/register' element={<Register />} />
+              <Route path="/category/:categoryId" element={<CategoryPage />} />
+              <Route path="/shop/:categoryId" element={<ShopInteractivePage />} />
+              <Route path="/product/:id" element={<ProductPage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </ToastProvider>
   )
 }
 

@@ -26,7 +26,7 @@ const BannerManagement = () => {
       setLoading(true);
       const data = await getBanners(true); // admin = true
       setBanners(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch banners');
     } finally {
       setLoading(false);
@@ -78,7 +78,7 @@ const BannerManagement = () => {
         await deleteBanner(id);
         toast.success('Banner removed');
         fetchBanners();
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete banner');
       }
     }
@@ -88,7 +88,7 @@ const BannerManagement = () => {
     try {
       await updateBanner(banner._id, { isActive: !banner.isActive });
       fetchBanners();
-    } catch (error) {
+    } catch {
       toast.error('Failed to update status');
     }
   };

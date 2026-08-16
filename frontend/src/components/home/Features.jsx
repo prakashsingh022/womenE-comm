@@ -26,17 +26,17 @@ export default function Features() {
   ];
 
   return (
-    <section className="py-20 bg-slate-50 border-t border-slate-200">
+    <section className="py-6 lg:py-8 bg-slate-50 border-t border-slate-200">
       <div className="container-custom">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((f, i) => (
-            <div key={i} className="flex items-center gap-6 group">
-              <div className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-slate-900 group-hover:bg-primary-gold group-hover:text-white transition-all duration-300">
+            <div key={i} className="flex items-center gap-4 group">
+              <div className="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center text-slate-900 group-hover:bg-primary-gold group-hover:text-white transition-all duration-300 flex-shrink-0">
                 {f.icon}
               </div>
               <div>
-                <h3 className="text-slate-900 font-bold text-lg mb-1">{f.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed text-balance">{f.desc}</p>
+                <h3 className="text-slate-900 font-bold text-sm mb-0.5">{f.title}</h3>
+                <p className="text-slate-500 text-xs leading-relaxed text-balance">{f.desc}</p>
               </div>
             </div>
           ))}

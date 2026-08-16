@@ -159,3 +159,7 @@ export const deleteSection = async (id) => {
   const response = await api.delete(`/section/${id}`);
   return response.data;
 };
+
+export default api;
+
+

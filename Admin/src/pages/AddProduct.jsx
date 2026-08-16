@@ -109,7 +109,7 @@ const AddProduct = () => {
     "#6c757d": "Charcoal",
     "#1c2541": "Midnight Blue",
     "#3a506b": "Steel",
-    "#00ffff": "Aqua"
+    "#00e5ff": "Aqua"
   };
 
   const hexToRgb = (hex) => {

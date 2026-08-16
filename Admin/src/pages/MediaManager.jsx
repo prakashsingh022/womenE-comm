@@ -21,14 +21,12 @@ const MediaManager = () => {
   const [uploading, setUploading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
-  const [selectedFile, setSelectedFile] = useState(null);
-
   const fetchMedia = async () => {
     try {
       setLoading(true);
       const { data } = await api.get('/media');
       setMedia(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to load media');
     } finally {
       setLoading(false);
@@ -69,7 +67,7 @@ const MediaManager = () => {
         await api.delete(`/media/${id}`);
         toast.success('Media deleted');
         setMedia(media.filter(m => m._id !== id));
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete media');
       }
     }

@@ -44,14 +44,14 @@ export default function HappyCustomers() {
   };
 
   return (
-    <section className="py-24 bg-slate-50 relative overflow-hidden">
+    <section className="py-8 lg:py-10 bg-slate-50 relative overflow-hidden">
       <div className="container-custom">
-        <div className="text-center mb-16 space-y-4">
-          <span className="text-primary-gold text-xs font-bold tracking-[0.3em] uppercase">Testimonials</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-950">
+        <div className="text-center mb-6 space-y-2">
+          <span className="text-primary-gold text-[10px] font-extrabold tracking-[0.25em] uppercase">Testimonials</span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
             Loving our Tara Community
           </h2>
-          <p className="text-slate-500 max-w-lg mx-auto">
+          <p className="text-slate-500 max-w-lg mx-auto text-xs sm:text-sm">
             See why thousands of customers trust us for their premium fashion needs.
           </p>
         </div>

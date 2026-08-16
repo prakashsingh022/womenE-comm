@@ -57,6 +57,7 @@ const Sidebar = ({ isOpen, toggleSidebar, user, hasPermission, isSuperAdmin }) =
 
   useEffect(() => {
     if (isChildActive) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsAllProductsExpanded(true);
     }
   }, [location.pathname, isChildActive]);

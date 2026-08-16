@@ -105,7 +105,7 @@ const EditProduct = () => {
     "#6c757d": "Charcoal",
     "#1c2541": "Midnight Blue",
     "#3a506b": "Steel",
-    "#00ffff": "Aqua"
+    "#00e5ff": "Aqua"
   };
 
   const hexToRgb = (hex) => {
@@ -211,6 +211,7 @@ const EditProduct = () => {
 
   useEffect(() => {
     fetchInitialData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchInitialData = async () => {
@@ -236,7 +237,7 @@ const EditProduct = () => {
         fabric: productData.fabric || '',
         section: productData.section?._id || productData.section || '',
       });
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch product details');
       navigate('/admin/products');
     } finally {

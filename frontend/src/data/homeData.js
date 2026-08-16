@@ -78,21 +78,6 @@ export const footerData = {
   ],
   team: [
     {
-      name: "Ms. Kavita",
-      photo: "/Images/PNG 2.png",
-      work: "Founder",
-    },
-    {
-      name: "Ms. Kiran",
-      photo: "/Images/PNG 2.png",
-      work: "Team Leader",
-    },
-    {
-      name: "Ms. Twinkle",
-      photo: "/Images/PNG.png",
-      work: "Supportive",
-    },
-    {
       name: "Mr. Prakash",
       photo: "/Images/MAN.png",
       work: "Develop and Design",

@@ -96,7 +96,10 @@ const CartDrawer = ({ isOpen, onClose }) => {
                   <div className="w-20 h-20 rounded-full bg-slate-50 flex items-center justify-center text-slate-300">
                     <ShoppingBag size={40} strokeWidth={1} />
                   </div>
-
+                  <div className="space-y-1">
+                    <p className="text-slate-950 font-black uppercase tracking-tighter">Your bag is empty</p>
+                    <p className="text-slate-400 text-xs font-medium">Add something high-end to start shopping</p>
+                  </div>
                   <button
                     onClick={onClose}
                     className="btn-premium py-4 w-full rounded-2xl"

@@ -11,7 +11,6 @@ import {
   RefreshCw,
   MoreHorizontal
 } from 'lucide-react';
-import { getRecentOrders } from '../services/api'; // I'll use a new service call
 import api from '../utils/api';
 import { toast } from 'react-toastify';
 import { io } from 'socket.io-client';
@@ -28,7 +27,7 @@ const ActivityLogs = () => {
       setLoading(true);
       const { data } = await api.get('/activity-logs');
       setLogs(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to load logs');
     } finally {
       setLoading(false);

@@ -50,7 +50,7 @@ const AdminManagement = () => {
       setIsLoading(true);
       const { data } = await api.get('/admin');
       setAdmins(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to load admins');
     } finally {
       setIsLoading(false);
@@ -103,7 +103,7 @@ const AdminManagement = () => {
       await api.put(`/admin/${admin._id}`, { status: newStatus });
       toast.success(`Admin ${newStatus === 'active' ? 'activated' : 'deactivated'}`);
       fetchAdmins();
-    } catch (error) {
+    } catch {
       toast.error('Failed to update status');
     }
   };

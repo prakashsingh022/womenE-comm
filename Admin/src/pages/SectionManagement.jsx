@@ -22,7 +22,7 @@ const SectionManagement = () => {
       setLoading(true);
       const data = await getSections();
       setSections(data);
-    } catch (error) {
+    } catch {
       toast.error('Failed to fetch sections');
     } finally {
       setLoading(false);
@@ -83,7 +83,7 @@ const SectionManagement = () => {
         await deleteSection(id);
         toast.success('Section removed');
         fetchSections();
-      } catch (error) {
+      } catch {
         toast.error('Failed to delete section');
       }
     }

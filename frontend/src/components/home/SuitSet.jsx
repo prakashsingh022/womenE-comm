@@ -34,22 +34,21 @@ export default function SuitSet() {
   }, []);
 
   return (
-    <section className="py-24 bg-slate-50">
+    <section className="py-10 lg:py-12 bg-slate-50">
       <div className="container-custom px-4 sm:px-6">
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-16 space-y-4">
-          <span className="text-primary-gold text-xs font-bold tracking-[0.3em] uppercase">Curated Collections</span>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+        <div className="flex flex-col items-center text-center mb-8 space-y-2">
+          <span className="text-primary-gold text-[10px] font-extrabold tracking-[0.25em] uppercase">Curated Collections</span>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             {sectionData.title}
           </h2>
-          <p className="text-slate-500 max-w-xl text-balance">
+          <p className="text-slate-500 max-w-xl text-xs sm:text-sm text-balance">
             Discover our signature suit sets, where craftsmanship meets contemporary fashion.
-            Perfect for occasions that demand grace and style.
           </p>
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-6">
           {loading ? (
             Array(4).fill(0).map((_, i) => (
               <div key={i} className="bg-white rounded-[20px] overflow-hidden shadow-sm h-[500px] animate-pulse">
